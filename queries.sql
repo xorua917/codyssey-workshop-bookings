@@ -11,9 +11,11 @@
 -- Q08 전체 회차 평균보다 정원이 높은 회차는?               [공간 준비]
 -- Q09 잔여 좌석을 확인한 뒤 대기 예약 316을 확정한다.
 -- Q10 테스트용 취소 예약 318을 지운다.
+-- 질문은 일정 안내·홍보, 수업 준비, 모집·대기 배정, 예상 매출·공간 판단에 바로 쓰이는지로 골랐다.
+-- Q06에서 회차별 정원이 필요해 강좌와 회차를 분리하고, 예약을 session_id로 연결했다.
 -- Q01~Q08은 변경 전 상태를 읽고 Q09~Q10은 실습 트랜잭션에서 실행한다.
 
--- [Q01] 일반 조회 · 12월 편성표에서 빠른 회차 4개
+-- [Q01] 일반 조회 · 안내할 12월 회차를 시작 순으로 4개 조회한다.
 SELECT session_id, starts_at, seat_limit
 FROM sessions
 WHERE starts_at >= '2026-12-01 00:00' AND starts_at < '2027-01-01 00:00'
@@ -28,7 +30,7 @@ LIMIT 4;
 -- rows=4
 -- result:Q01:end
 
--- [Q02] 일반 조회 · 두 자리 이상인 확정 예약 3건
+-- [Q02] 일반 조회 · 두 자리 이상인 확정 예약을 좌석 수순으로 3개 조회한다.
 SELECT booking_id, session_id, seat_count
 FROM bookings
 WHERE booking_state = 'confirmed' AND seat_count >= 2
@@ -42,7 +44,7 @@ LIMIT 3;
 -- rows=3
 -- result:Q02:end
 
--- [Q03] INNER JOIN · 확정 또는 대기 상태의 회차별 예약 상세
+-- [Q03] INNER JOIN · 회차별 확정·대기 예약을 참가 명단에 표시한다.
 SELECT s.session_id, b.booking_id, b.booking_state
 FROM sessions AS s
 INNER JOIN bookings AS b
@@ -69,7 +71,7 @@ ORDER BY s.session_id, b.booking_id;
 -- rows=16
 -- result:Q03:end
 
--- [Q04] INNER JOIN · 12월 회차를 편성한 강좌. 같은 강좌의 여러 회차는 한 줄로 묶는다.
+-- [Q04] INNER JOIN · 12월에 편성된 강좌를 홍보할 강좌당 한 줄로 조회한다.
 SELECT DISTINCT w.workshop_id, w.title
 FROM workshops AS w
 INNER JOIN sessions AS s ON s.workshop_id = w.workshop_id
@@ -87,7 +89,7 @@ ORDER BY w.workshop_id;
 -- rows=7
 -- result:Q04:end
 
--- [Q05] LEFT JOIN · Q03과 같은 조건에서 유효 예약이 없는 회차도 남긴다.
+-- [Q05] LEFT JOIN · Q03 조건에서 유효 예약이 없는 회차까지 조회한다.
 SELECT s.session_id, b.booking_id, b.booking_state
 FROM sessions AS s
 LEFT JOIN bookings AS b
@@ -116,7 +118,8 @@ ORDER BY s.session_id, b.booking_id;
 -- rows=18
 -- result:Q05:end
 
--- [Q06] 집계 · 회차별 확정 예약 건수, 확정 좌석, 남은 좌석. JOIN은 집계용이므로 집계 1개로 센다.
+-- [Q06] 집계 · 회차별 확정 건수와 좌석 수를 세고 잔여 좌석을 구한다.
+-- JOIN을 사용하며 집계 쿼리 1개로 센다.
 SELECT s.session_id,
        COUNT(b.booking_id) AS confirmed_bookings,
        COALESCE(SUM(b.seat_count), 0) AS confirmed_seats,
@@ -143,7 +146,8 @@ ORDER BY s.session_id;
 -- rows=12
 -- result:Q06:end
 
--- [Q07] 집계 · 강좌별 확정 예약 매출 전망. JOIN은 집계용이므로 집계 1개로 센다.
+-- [Q07] 집계 · 예약 당시 단가로 강좌별 확정 예약의 예상 매출을 구한다.
+-- JOIN을 사용하며 집계 쿼리 1개로 센다.
 SELECT w.workshop_id, w.title,
        SUM(b.seat_count * b.unit_fee_krw) AS confirmed_revenue_krw
 FROM bookings AS b
@@ -166,7 +170,7 @@ ORDER BY confirmed_revenue_krw DESC, w.workshop_id;
 -- rows=9
 -- result:Q07:end
 
--- [Q08] 서브쿼리 · 회차 정원을 전체 평균과 비교한다.
+-- [Q08] 서브쿼리 · 전체 평균보다 정원이 큰 회차를 찾는다.
 SELECT session_id, seat_limit
 FROM sessions
 WHERE seat_limit > (SELECT AVG(seat_limit) FROM sessions)
@@ -182,7 +186,7 @@ ORDER BY seat_limit DESC, session_id;
 -- rows=6
 -- result:Q08:end
 
--- [Q09] UPDATE · Q06에서 잔여 좌석을 확인한 뒤, 대기 중인 316번을 확정한다.
+-- [Q09] UPDATE · Q06의 잔여 좌석을 확인한 대기 예약 316을 확정한다.
 -- RETURNING은 SQLite 3.35+에서 실제 변경 행을 돌려준다.
 UPDATE bookings
 SET booking_state = 'confirmed'
@@ -194,7 +198,7 @@ RETURNING booking_id, session_id, seat_count, booking_state;
 -- rows=1
 -- result:Q09:end
 
--- [Q10] DELETE · 취소 상태인 테스트 예약 318번의 실제 삭제 행을 반환한다.
+-- [Q10] DELETE · 실습용 취소 예약 318을 삭제한다.
 -- RETURNING은 삭제 직전의 값을 돌려준다.
 DELETE FROM bookings
 WHERE booking_id = 318 AND booking_state = 'cancelled'
