@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="721" viewBox="0 0 960 721" role="img" aria-labelledby="title description">
+  <title id="title">공방 수업 예약 장부 ERD</title>
+  <desc id="description">강좌 한 개에 회차가 여러 개 연결됩니다. 회차와 회원 한 개에는 각각 예약이 0개 이상 연결됩니다. 각 예약은 회원 한 개와 회차 한 개를 참조합니다.</desc>
+  <rect x=".5" y=".5" width="959" height="720" rx="18" fill="#F6F4EC" stroke="#8D9C92"/>
+  <g font-family="Segoe UI, Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#18362C">
+    <text x="36" y="49" font-size="30" font-weight="700">공방 수업 예약 장부</text>
+    <text x="37" y="79" font-size="17" fill="#456156">SQLite · 테이블 4개 · 일대다 관계 3개</text>
+  </g>
+
+  <g fill="white" stroke="#A8B8AE" stroke-width="1.5">
+    <rect x="36" y="111" width="380" height="228" rx="10"/>
+    <rect x="544" y="111" width="380" height="228" rx="10"/>
+    <rect x="36" y="414" width="380" height="171" rx="10"/>
+    <rect x="544" y="414" width="380" height="246" rx="10"/>
+  </g>
+  <g fill="#DFEEE4">
+    <path d="M46 112h360a9 9 0 0 1 9 9v35H37v-35a9 9 0 0 1 9-9z"/>
+    <path d="M554 112h360a9 9 0 0 1 9 9v35H545v-35a9 9 0 0 1 9-9z"/>
+    <path d="M46 415h360a9 9 0 0 1 9 9v35H37v-35a9 9 0 0 1 9-9z"/>
+    <path d="M554 415h360a9 9 0 0 1 9 9v35H545v-35a9 9 0 0 1 9-9z"/>
+  </g>
+
+  <g fill="none" stroke="#27684F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M417 223h126m-7-6 7 6-7 6"/>
+    <path d="M733 340v73m-6-7 6 7 6-7"/>
+    <path d="M417 510h126m-7-6 7 6-7 6"/>
+  </g>
+  <g font-family="ui-monospace, Consolas, monospace" fill="#27684F" font-size="16" font-weight="600">
+    <text x="430" y="212">1</text>
+    <text x="492" y="212">0..N</text>
+    <text x="747" y="361">1</text>
+    <text x="747" y="401">0..N</text>
+    <text x="430" y="499">1</text>
+    <text x="492" y="499">0..N</text>
+  </g>
+
+  <g font-family="ui-monospace, Consolas, Liberation Mono, monospace" fill="#18362C">
+    <g font-size="24" font-weight="700">
+      <text x="55" y="142">workshops</text>
+      <text x="563" y="142">sessions</text>
+      <text x="55" y="445">learners</text>
+      <text x="563" y="445">bookings</text>
+    </g>
+    <g font-size="16">
+      <text x="55" y="187">workshop_id</text><text x="245" y="187">INTEGER</text><text x="337" y="187">PK</text>
+      <text x="55" y="215">workshop_code</text><text x="245" y="215">TEXT</text><text x="337" y="215">NN UQ</text>
+      <text x="55" y="243">title</text><text x="245" y="243">TEXT</text><text x="337" y="243">NN</text>
+      <text x="55" y="271">category</text><text x="245" y="271">TEXT</text><text x="337" y="271">NN</text>
+      <text x="55" y="299">base_fee_krw</text><text x="245" y="299">INTEGER</text><text x="337" y="299">NN CK</text>
+
+      <text x="563" y="187">session_id</text><text x="753" y="187">INTEGER</text><text x="845" y="187">PK</text>
+      <text x="563" y="215">workshop_id</text><text x="753" y="215">INTEGER</text><text x="845" y="215">FK NN</text>
+      <text x="563" y="243">starts_at</text><text x="753" y="243">TEXT</text><text x="845" y="243">NN CK</text>
+      <text x="563" y="271">seat_limit</text><text x="753" y="271">INTEGER</text><text x="845" y="271">NN CK</text>
+      <text x="563" y="312" fill="#27684F">UQ (workshop_id, starts_at)</text>
+
+      <text x="55" y="490">learner_id</text><text x="245" y="490">INTEGER</text><text x="337" y="490">PK</text>
+      <text x="55" y="518">display_name</text><text x="245" y="518">TEXT</text><text x="337" y="518">NN CK</text>
+      <text x="55" y="546">contact_email</text><text x="245" y="546">TEXT</text><text x="337" y="546">NN UQ</text>
+
+      <text x="563" y="490">booking_id</text><text x="753" y="490">INTEGER</text><text x="845" y="490">PK</text>
+      <text x="563" y="514">learner_id</text><text x="753" y="514">INTEGER</text><text x="845" y="514">FK NN</text>
+      <text x="563" y="538">session_id</text><text x="753" y="538">INTEGER</text><text x="845" y="538">FK NN</text>
+      <text x="563" y="562">seat_count</text><text x="753" y="562">INTEGER</text><text x="845" y="562">NN CK</text>
+      <text x="563" y="586">unit_fee_krw</text><text x="753" y="586">INTEGER</text><text x="845" y="586">NN CK</text>
+      <text x="563" y="610">booking_state</text><text x="753" y="610">TEXT</text><text x="845" y="610">NN CK</text>
+      <text x="563" y="642" fill="#27684F">UQ (learner_id, session_id)</text>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="16" fill="#456156">
+    <text x="37" y="628">PK 기본 키 · FK 외래 키</text>
+    <text x="37" y="655">NN 필수값 · UQ 유일성 · CK 값 검사</text>
+    <text x="37" y="681">1 → 0..N 부모 한 행에 자식 0개 이상</text>
+  </g>
+</svg>
