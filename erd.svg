@@ -33,6 +33,17 @@
     <text x="430" y="499">1</text>
     <text x="492" y="499">0..N</text>
   </g>
+  <g font-family="ui-monospace, Consolas, monospace" fill="#456156" font-size="14">
+    <text x="480" y="246" text-anchor="middle">workshop_id</text>
+    <text x="747" y="383">session_id</text>
+    <text x="480" y="533" text-anchor="middle">learner_id</text>
+  </g>
+  <g font-family="Segoe UI, Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#456156" font-size="17" text-anchor="end">
+    <text x="393" y="140">강좌</text>
+    <text x="901" y="140">회차</text>
+    <text x="393" y="443">회원</text>
+    <text x="901" y="443">예약</text>
+  </g>
 
   <g font-family="ui-monospace, Consolas, Liberation Mono, monospace" fill="#18362C">
     <g font-size="24" font-weight="700">

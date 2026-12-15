@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="365" viewBox="0 0 560 292" role="img" aria-labelledby="title description">
+  <title id="title">Q06 실행 결과로 본 대표 회차 좌석 현황</title>
+  <desc id="description">한 칸은 한 석입니다. 201번 회차는 확정 3석, 잔여 3석입니다. 204번 회차는 확정 2석, 잔여 6석입니다. 211번 회차는 확정 0석, 잔여 8석입니다. 212번 회차는 확정 0석, 잔여 12석입니다.</desc>
+  <rect x=".5" y=".5" width="559" height="291" rx="14" fill="#F6F4EC" stroke="#8D9C92"/>
+  <g font-family="Segoe UI, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="600" fill="#18362C">
+    <text x="26" y="44">회차</text>
+    <rect x="108" y="30" width="15" height="15" rx="3" fill="#27684F"/>
+    <text x="132" y="44">확정</text>
+    <rect x="202" y="30" width="15" height="15" rx="3" fill="#DEE9DE" stroke="#8D9C92"/>
+    <text x="226" y="44">잔여</text>
+    <text x="533" y="44" text-anchor="end">확정 / 정원</text>
+  </g>
+  <path d="M26 64h507" stroke="#B6C3B8"/>
+  <g font-family="ui-monospace, Consolas, Liberation Mono, monospace" font-size="24" fill="#18362C">
+    <g id="session-201">
+      <text x="26" y="106" font-weight="700">201</text>
+      <text x="533" y="106" text-anchor="end">3 / 6</text>
+      <rect x="108" y="82" width="22" height="30" rx="4" fill="#27684F" stroke="#27684F"/>
+      <rect x="134" y="82" width="22" height="30" rx="4" fill="#27684F" stroke="#27684F"/>
+      <rect x="160" y="82" width="22" height="30" rx="4" fill="#27684F" stroke="#27684F"/>
+      <rect x="186" y="82" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="212" y="82" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="238" y="82" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+    </g>
+    <g id="session-204">
+      <text x="26" y="156" font-weight="700">204</text>
+      <text x="533" y="156" text-anchor="end">2 / 8</text>
+      <rect x="108" y="132" width="22" height="30" rx="4" fill="#27684F" stroke="#27684F"/>
+      <rect x="134" y="132" width="22" height="30" rx="4" fill="#27684F" stroke="#27684F"/>
+      <rect x="160" y="132" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="186" y="132" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="212" y="132" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="238" y="132" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="264" y="132" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="290" y="132" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+    </g>
+    <g id="session-211">
+      <text x="26" y="206" font-weight="700">211</text>
+      <text x="533" y="206" text-anchor="end">0 / 8</text>
+      <rect x="108" y="182" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="134" y="182" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="160" y="182" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="186" y="182" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="212" y="182" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="238" y="182" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="264" y="182" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="290" y="182" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+    </g>
+    <g id="session-212">
+      <text x="26" y="256" font-weight="700">212</text>
+      <text x="533" y="256" text-anchor="end">0 / 12</text>
+      <rect x="108" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="134" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="160" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="186" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="212" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="238" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="264" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="290" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="316" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="342" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="368" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+      <rect x="394" y="232" width="22" height="30" rx="4" fill="#DEE9DE" stroke="#A2B4A6"/>
+    </g>
+  </g>
+</svg>
